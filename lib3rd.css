@@ -1,0 +1,184 @@
+/* Color Variables for consistency */
+:root {
+    --color-black: #000000;
+    --color-white: #FFFFFF;
+    --color-off-white: #4e4e4e; 
+    --color-crimson: #DC143C; /* Accent Color */
+    --font-serif: 'Playfair Display', serif; /* Elegant font */
+    --font-sans: 'Roboto', sans-serif; /* Clean font */
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    background-color: var(--color-off-white);
+    color: var(--color-black);
+    overflow-x: hidden;
+}
+
+/* --- 1. HEADER Styling --- */
+.main-header {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    position: center; /* Fixed nahi rakhenge, simple scroll ke liye */
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-family: var(--font-serif);
+}
+
+.main-nav a {
+    color: var(--color-white);
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 1.1em;
+    padding: 5px 0;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+.main-nav a:hover,
+.main-nav .active {
+    color: var(--color-crimson);
+    border-bottom: 2px solid var(--color-crimson);
+}
+
+/* --- 2. LEGACY & VISION SECTION STYLING (Main Content) --- */
+.legacy-vision-section {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    background-color: var(--color-off-white);
+    padding: 0; 
+    min-height: 80vh; 
+    padding-bottom: 80px; 
+}
+
+.legacy-image-container {
+    width: 100%;
+    height: 40vh; 
+    /* Image aur Blur/Darkness effect */
+    background-image: 
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.1) 40%, transparent 100%), 
+        url('Surreal\ Floating\ Books\ in\ a\ Library.jpg'); /* Replace with your actual library photo */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-text {
+    color: var(--color-white);
+    font-family: var(--font-serif);
+    font-size: 3em;
+    text-align: center;
+    padding: 20px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
+}
+
+.legacy-content {
+    background-color: var(--color-white); 
+    color: var(--color-black);
+    padding: 50px;
+    max-width: 800px;
+    margin-top: -100px; /* Image ke upar overlap karega */
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    text-align: left;
+    position: relative;
+    z-index: 2;
+}
+
+.legacy-content h2 {
+    font-family: var(--font-serif);
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: var(--color-crimson); 
+    text-align: center;
+}
+
+.legacy-content p {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.extra-content-space {
+    min-height: 200px; /* Thoda space content ke neeche */
+}
+
+/* --- 3. FOOTER Styling --- */
+.main-footer {
+    position: relative; 
+    width: 100%;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9em;
+}
+
+/* ======================================================= */
+/* RESPONSIVE DESIGN (Media Queries)                       */
+/* ======================================================= */
+
+@media (max-width: 768px) {
+    
+    /* Header Adjustments */
+    .main-header {
+        flex-direction: column;
+        padding: 15px 20px;
+    }
+    .logo {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+    }
+    .main-nav {
+        flex-wrap: wrap; 
+        justify-content: center;
+    }
+    .main-nav a {
+        margin: 5px 10px;
+        font-size: 1em;
+    }
+
+    /* Legacy Section Adjustments */
+    .legacy-image-container {
+        height: 30vh;
+    }
+    .image-text {
+        font-size: 2em;
+    }
+    .legacy-content {
+        padding: 30px;
+        margin-top: -60px; 
+        max-width: 90%;
+    }
+    .legacy-content h2 {
+        font-size: 2em;
+    }
+    .legacy-content p {
+        font-size: 1em;
+    }
+}

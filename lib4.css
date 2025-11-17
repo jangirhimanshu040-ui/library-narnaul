@@ -1,0 +1,193 @@
+/* Color Variables for consistency */
+:root {
+    --color-black: #000000;
+    --color-white: #FFFFFF;
+    --color-off-white: #696969; 
+    --color-crimson: #DC143C; /* Accent Color */
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Roboto', sans-serif;
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    background-color: var(--color-off-white);
+    color: var(--color-black);
+    overflow-x: hidden;
+}
+
+/* --- 1. HEADER Styling --- */
+.main-header {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    position: relative; 
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-family: var(--font-serif);
+}
+
+.main-nav a {
+    color: var(--color-white);
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 1.1em;
+    padding: 5px 0;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+.main-nav a:hover,
+.main-nav .active {
+    color: var(--color-crimson);
+    border-bottom: 2px solid var(--color-crimson);
+}
+
+/* --- 2. CONNECT SECTION (Contact Info Only) STYLING --- */
+.connect-section {
+    padding: 100px 50px;
+    min-height: 80vh;
+    background-color: var(--color-off-white);
+    text-align: center;
+}
+
+.connect-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.connect-section h2 {
+    font-family: var(--font-serif);
+    font-size: 3em;
+    color: var(--color-black);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+/* --- NEW: Centered Info Grid Design --- */
+.contact-info-centered {
+    display: grid;
+    /* 3 columns: Address, Contact, Hours */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.contact-block {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    transition: transform 0.3s;
+    border-top: 5px solid var(--color-crimson); /* Crimson accent line */
+}
+
+.contact-block:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+}
+
+.contact-block h3 {
+    color: var(--color-crimson);
+    font-family: var(--font-serif);
+    margin-bottom: 15px;
+    font-size: 1.8em;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+.contact-block p {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+/* Social Links - Larger and Separated */
+.social-links-big {
+    grid-column: 1 / -1; /* Full width for social links */
+    padding: 30px 0;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.social-links-big a {
+    color: var(--color-crimson);
+    font-size: 3em; /* Big icons */
+    text-decoration: none;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-links-big a:hover {
+    color: var(--color-black);
+    transform: scale(1.1);
+}
+
+
+/* --- 3. FOOTER Styling --- */
+.main-footer {
+    position: relative; 
+    width: 100%;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9em;
+}
+
+/* ======================================================= */
+/* RESPONSIVE DESIGN (Media Queries)                       */
+/* ======================================================= */
+
+@media (max-width: 768px) {
+    
+    /* Header Adjustments */
+    .main-header {
+        flex-direction: column;
+        padding: 15px 20px;
+    }
+    .main-nav {
+        flex-wrap: wrap; 
+        justify-content: center;
+    }
+    .main-nav a {
+        margin: 5px 10px;
+    }
+
+    /* Contact Section Adjustments */
+    .connect-section {
+        padding: 80px 20px;
+    }
+    .contact-info-centered {
+        grid-template-columns: 1fr; /* Single column on mobile */
+        gap: 20px;
+    }
+    .connect-section h2 {
+        font-size: 2.5em;
+    }
+    .social-links-big {
+        gap: 25px;
+        padding: 20px 0;
+    }
+}
